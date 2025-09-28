@@ -1,0 +1,13 @@
+# Phoenix / Elixir ignores
+_build
+deps
+node_modules
+
+# Logs and temp
+*.log
+tmp
+*.tmp
+
+# Git
+.git
+.gitignore
