@@ -3,9 +3,10 @@ defmodule Backend.Accounts.User do
   import Ecto.Changeset
 
   schema "users" do
-    field :name, :string
+    field :username, :string
     field :email, :string
     field :password_hash, :string
+    field :password, :string, virtual: true
 
     timestamps(type: :utc_datetime)
   end
@@ -13,7 +14,18 @@ defmodule Backend.Accounts.User do
   @doc false
   def changeset(user, attrs) do
     user
-    |> cast(attrs, [:name, :email, :password_hash])
-    |> validate_required([:name, :email, :password_hash])
+    |> cast(attrs, [:username, :email, :password])
+    |> validate_required([:username, :email, :password])
+    |> validate_length(:username, min: 6, max: 30)
+    |> validate_length(:password, min: 6)
+    |> validate_format(:email, ~r/@/)
+    |> unique_constraint(:email)
+    |> unique_constraint(:username)
+    |> hash_password()
   end
+
+  defp hash_password(%Ecto.Changeset{valid?: true, changes: %{password: password}} = changeset) do
+    change(changeset, Bcrypt.hash_pwd_salt(password))
+  end
+  defp hash_password(changeset), do: changeset
 end

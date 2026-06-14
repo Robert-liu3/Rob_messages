@@ -18,7 +18,7 @@ defmodule BackendWeb.UserJSON do
   defp data(%User{} = user) do
     %{
       id: user.id,
-      name: user.name,
+      name: user.username,
       email: user.email,
       password_hash: user.password_hash
     }
