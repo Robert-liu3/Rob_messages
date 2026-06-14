@@ -1,5 +1,5 @@
 import { Alert, Box, Button, CircularProgress, Link, Paper, TextField, Typography } from "@mui/material"
-import { useState } from "react"
+import { type ChangeEvent, type FormEvent, useState } from "react"
 
 
 
@@ -12,7 +12,7 @@ function Login() {
     const [errors, setErrors] = useState<string[]>([])
     const [loading, setLoading] = useState(false)
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target
         setFormData(prev => ({
             ...prev,
@@ -20,7 +20,7 @@ function Login() {
         }))
     }
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault()
         setErrors([])
         setLoading(true)
