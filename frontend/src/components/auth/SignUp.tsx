@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { type ChangeEvent, type FormEvent, useState } from 'react'
 import {
-  Container,
   Paper,
   TextField,
   Button,
@@ -10,8 +9,12 @@ import {
   Link,
   CircularProgress
 } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
+import { ApiError } from '../../api/client'
+import { signUp } from '../../api/auth'
 
 function SignUp() {
+    const navigate = useNavigate()
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -21,7 +24,7 @@ function SignUp() {
     const [errors, setErrors] = useState<string[]>([])
     const [loading, setLoading] = useState(false)
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target
         setFormData(prev => ({
             ...prev,
@@ -29,7 +32,7 @@ function SignUp() {
         }))
     }
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault()
         setErrors([])
         setLoading(true)
@@ -47,9 +50,18 @@ function SignUp() {
             return
         }
 
-        // TODO: Add signup API call here
-        console.log('Signup data:', formData)
-        setLoading(false)
+        try {
+            await signUp({
+                name: formData.name,
+                email: formData.email,
+                password: formData.password
+            })
+            navigate('/login')
+        } catch (error) {
+            setErrors(error instanceof ApiError ? error.errors : ['Unable to sign up'])
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (

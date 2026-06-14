@@ -5,16 +5,16 @@ defmodule BackendWeb.UserControllerTest do
   alias Backend.Accounts.User
 
   @create_attrs %{
-    name: "some name",
-    email: "some email",
-    password_hash: "some password_hash"
+    username: "someuser",
+    email: "user@example.com",
+    password: "some password"
   }
   @update_attrs %{
-    name: "some updated name",
-    email: "some updated email",
-    password_hash: "some updated password_hash"
+    username: "updateduser",
+    email: "updated@example.com",
+    password: "updated password"
   }
-  @invalid_attrs %{name: nil, email: nil, password_hash: nil}
+  @invalid_attrs %{username: nil, email: nil, password: nil}
 
   setup %{conn: conn} do
     {:ok, conn: put_req_header(conn, "accept", "application/json")}
@@ -36,9 +36,8 @@ defmodule BackendWeb.UserControllerTest do
 
       assert %{
                "id" => ^id,
-               "email" => "some email",
-               "name" => "some name",
-               "password_hash" => "some password_hash"
+               "email" => "user@example.com",
+               "username" => "someuser"
              } = json_response(conn, 200)["data"]
     end
 
@@ -59,9 +58,8 @@ defmodule BackendWeb.UserControllerTest do
 
       assert %{
                "id" => ^id,
-               "email" => "some updated email",
-               "name" => "some updated name",
-               "password_hash" => "some updated password_hash"
+               "email" => "updated@example.com",
+               "username" => "updateduser"
              } = json_response(conn, 200)["data"]
     end
 
@@ -81,6 +79,57 @@ defmodule BackendWeb.UserControllerTest do
       assert_error_sent 404, fn ->
         get(conn, ~p"/api/users/#{user}")
       end
+    end
+  end
+
+  describe "signup" do
+    test "registers a user with nested user params", %{conn: conn} do
+      conn = post(conn, ~p"/api/signup", user: @create_attrs)
+
+      assert %{
+               "email" => "user@example.com",
+               "username" => "someuser"
+             } = json_response(conn, 201)["data"]
+    end
+
+    test "registers a user with flat params and maps name to username", %{conn: conn} do
+      conn =
+        post(conn, ~p"/api/signup", %{
+          name: "nameduser",
+          email: "named@example.com",
+          password: "some password"
+        })
+
+      assert %{
+               "email" => "named@example.com",
+               "username" => "nameduser"
+             } = json_response(conn, 201)["data"]
+    end
+
+    test "renders errors when signup data is invalid", %{conn: conn} do
+      conn = post(conn, ~p"/api/signup", user: @invalid_attrs)
+      assert json_response(conn, 422)["errors"] != %{}
+    end
+  end
+
+  describe "login" do
+    setup [:create_user]
+
+    test "renders user when credentials are valid", %{conn: conn, user: user} do
+      conn = post(conn, ~p"/api/login", email: user.email, password: "some password")
+
+      assert %{
+               "id" => user.id,
+               "email" => user.email,
+               "username" => user.username
+             } == json_response(conn, 200)["data"]
+    end
+
+    test "renders unauthorized when credentials are invalid", %{conn: conn, user: user} do
+      conn = post(conn, ~p"/api/login", email: user.email, password: "wrong password")
+
+      assert %{"detail" => "Invalid email or password"} =
+               json_response(conn, 401)["errors"]
     end
   end
 

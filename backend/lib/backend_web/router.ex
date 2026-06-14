@@ -23,6 +23,10 @@ defmodule BackendWeb.Router do
   # Other scopes may use custom stacks.
   scope "/api", BackendWeb do
     pipe_through :api
+
+    post "/signup", UserController, :signup
+    post "/login", UserController, :login
+
     resources "/users", UserController, except: [:new, :edit]
   end
 

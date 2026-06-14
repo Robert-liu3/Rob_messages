@@ -11,9 +11,9 @@ defmodule Backend.AccountsFixtures do
     {:ok, user} =
       attrs
       |> Enum.into(%{
-        email: "some email",
-        name: "some name",
-        password_hash: "some password_hash"
+        email: "user@example.com",
+        username: "someuser",
+        password: "some password"
       })
       |> Backend.Accounts.create_user()
 

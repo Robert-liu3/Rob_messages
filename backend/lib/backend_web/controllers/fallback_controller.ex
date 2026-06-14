@@ -21,4 +21,10 @@ defmodule BackendWeb.FallbackController do
     |> put_view(html: BackendWeb.ErrorHTML, json: BackendWeb.ErrorJSON)
     |> render(:"404")
   end
+
+  def call(conn, {:error, :invalid_credentials}) do
+    conn
+    |> put_status(:unauthorized)
+    |> json(%{errors: %{detail: "Invalid email or password"}})
+  end
 end

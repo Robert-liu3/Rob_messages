@@ -1,5 +1,7 @@
 import { Alert, Box, Button, CircularProgress, Link, Paper, TextField, Typography } from "@mui/material"
 import { type ChangeEvent, type FormEvent, useState } from "react"
+import { ApiError } from "../../api/client"
+import { login } from "../../api/auth"
 
 
 
@@ -10,6 +12,7 @@ function Login() {
         })
 
     const [errors, setErrors] = useState<string[]>([])
+    const [successMessage, setSuccessMessage] = useState('')
     const [loading, setLoading] = useState(false)
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -23,6 +26,7 @@ function Login() {
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault()
         setErrors([])
+        setSuccessMessage('')
         setLoading(true)
 
         // Basic validation
@@ -36,9 +40,15 @@ function Login() {
             return
         }
 
-        // TODO: Add signup API call here
-        console.log('Login data:', formData)
-        setLoading(false)
+        try {
+            const user = await login(formData)
+            localStorage.setItem('currentUser', JSON.stringify(user))
+            setSuccessMessage(`Logged in as ${user.username}`)
+        } catch (error) {
+            setErrors(error instanceof ApiError ? error.errors : ['Unable to log in'])
+        } finally {
+            setLoading(false)
+        }
     }
 
 
@@ -73,6 +83,12 @@ function Login() {
                                 {error}
                             </Typography>
                         ))}
+                    </Alert>
+                )}
+
+                {successMessage && (
+                    <Alert severity="success" sx={{ mb: 3 }}>
+                        {successMessage}
                     </Alert>
                 )}
     

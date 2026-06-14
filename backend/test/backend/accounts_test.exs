@@ -8,7 +8,7 @@ defmodule Backend.AccountsTest do
 
     import Backend.AccountsFixtures
 
-    @invalid_attrs %{name: nil, email: nil, password_hash: nil}
+    @invalid_attrs %{username: nil, email: nil, password: nil}
 
     test "list_users/0 returns all users" do
       user = user_fixture()
@@ -21,12 +21,12 @@ defmodule Backend.AccountsTest do
     end
 
     test "create_user/1 with valid data creates a user" do
-      valid_attrs = %{name: "some name", email: "some email", password_hash: "some password_hash"}
+      valid_attrs = %{username: "someuser", email: "user@example.com", password: "some password"}
 
       assert {:ok, %User{} = user} = Accounts.create_user(valid_attrs)
-      assert user.name == "some name"
-      assert user.email == "some email"
-      assert user.password_hash == "some password_hash"
+      assert user.username == "someuser"
+      assert user.email == "user@example.com"
+      assert Bcrypt.verify_pass("some password", user.password_hash)
     end
 
     test "create_user/1 with invalid data returns error changeset" do
@@ -35,12 +35,17 @@ defmodule Backend.AccountsTest do
 
     test "update_user/2 with valid data updates the user" do
       user = user_fixture()
-      update_attrs = %{name: "some updated name", email: "some updated email", password_hash: "some updated password_hash"}
+
+      update_attrs = %{
+        username: "updateduser",
+        email: "updated@example.com",
+        password: "updated password"
+      }
 
       assert {:ok, %User{} = user} = Accounts.update_user(user, update_attrs)
-      assert user.name == "some updated name"
-      assert user.email == "some updated email"
-      assert user.password_hash == "some updated password_hash"
+      assert user.username == "updateduser"
+      assert user.email == "updated@example.com"
+      assert Bcrypt.verify_pass("updated password", user.password_hash)
     end
 
     test "update_user/2 with invalid data returns error changeset" do

@@ -25,7 +25,8 @@ defmodule Backend.Accounts.User do
   end
 
   defp hash_password(%Ecto.Changeset{valid?: true, changes: %{password: password}} = changeset) do
-    change(changeset, Bcrypt.hash_pwd_salt(password))
+    change(changeset, password_hash: Bcrypt.hash_pwd_salt(password))
   end
+
   defp hash_password(changeset), do: changeset
 end
