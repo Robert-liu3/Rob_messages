@@ -20,6 +20,14 @@ if System.get_env("PHX_SERVER") do
   config :backend, BackendWeb.Endpoint, server: true
 end
 
+if config_env() == :dev do
+  config :backend, Backend.Repo,
+    username: System.get_env("POSTGRES_USER") || "postgres",
+    password: System.get_env("POSTGRES_PASSWORD") || "postgres",
+    hostname: System.get_env("POSTGRES_HOST") || "localhost",
+    database: System.get_env("POSTGRES_DB") || "backend_dev"
+end
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||

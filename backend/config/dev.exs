@@ -2,13 +2,12 @@ import Config
 
 # Configure your database
 config :backend, Backend.Repo,
-  username: "postgres",
-  password: "postgres",
-  hostname: "localhost",
-  database: "backend_dev",
+  username: System.get_env("POSTGRES_USER") || "postgres",
+  password: System.get_env("POSTGRES_PASSWORD") || "postgres",
+  hostname: System.get_env("POSTGRES_HOST") || "localhost",
+  database: System.get_env("POSTGRES_DB") || "backend_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
-  # url: System.get_env("DATABASE_URL"),
   pool_size: 10
 
 # For development, we disable any cache and enable
