@@ -2,10 +2,12 @@
 
 # dependencies
 node_modules/
+.npm-cache/
 
 # Expo
 .expo/
 dist/
+.tamagui/
 web-build/
 expo-env.d.ts
 
