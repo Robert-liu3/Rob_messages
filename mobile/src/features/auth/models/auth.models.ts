@@ -12,7 +12,7 @@ export type LoginRequest = {
 };
 
 export type SignupRequest = {
-  name: string;
+  username: string;
   email: string;
   password: string;
 };

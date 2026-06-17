@@ -7,7 +7,7 @@ import { signupUser } from '../api/authApi';
 import { AuthScreenShell } from '../components/AuthScreenShell';
 
 export function SignupScreen() {
-  const [name, setName] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -27,13 +27,18 @@ export function SignupScreen() {
 
     try {
       await signupUser({
-        name: name.trim(),
+        username: username.trim(),
         email: email.trim(),
         password,
       });
       router.replace('/login');
     } catch (error) {
-      setErrors(error instanceof ApiError ? error.messages : ['Unable to create your account.']);
+      console.log('Signup failed:', error);
+      setErrors(
+        error instanceof ApiError
+          ? error.messages
+          : [error instanceof Error ? error.message : 'Unable to create your account.']
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -42,7 +47,10 @@ export function SignupScreen() {
   function validateForm() {
     const nextErrors: string[] = [];
 
-    if (!name.trim()) nextErrors.push('Name is required.');
+    if (!username.trim()) nextErrors.push('Username is required.');
+    if (username.trim().length > 0 && username.trim().length < 6) {
+      nextErrors.push('Username must be at least 6 characters.');
+    }
     if (!email.trim()) nextErrors.push('Email is required.');
     if (password.length < 6) nextErrors.push('Password must be at least 6 characters.');
     if (password !== confirmPassword) nextErrors.push('Passwords do not match.');
@@ -58,14 +66,14 @@ export function SignupScreen() {
       <YStack gap="$3.5">
         <Input
           autoCapitalize="words"
-          autoComplete="name"
+          autoComplete="username"
           fontSize="$5"
-          onChangeText={setName}
-          placeholder="Name"
+          onChangeText={setUsername}
+          placeholder="Username"
           placeholderTextColor="$gray9"
           size="$5"
           style={{ borderRadius: 14, height: 54 }}
-          value={name}
+          value={username}
         />
 
         <Input
