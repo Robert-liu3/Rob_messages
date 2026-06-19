@@ -33,7 +33,6 @@ export function SignupScreen() {
       });
       router.replace('/login');
     } catch (error) {
-      console.log('Signup failed:', error);
       setErrors(
         error instanceof ApiError
           ? error.messages

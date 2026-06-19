@@ -21,8 +21,8 @@ COPY . .
 # Compile project
 RUN mix compile
 
-# Expose Phoenix ports
-EXPOSE 4001
+# Expose Phoenix development ports
+EXPOSE 4000 4001
 
 # Run Phoenix
 CMD ["mix", "phx.server"]

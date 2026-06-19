@@ -1,14 +1,26 @@
+import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 const configuredApiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
-
-console.log('EXPO_PUBLIC_API_BASE_URL:', process.env.EXPO_PUBLIC_API_BASE_URL);
+const expoDevelopmentHost = getExpoDevelopmentHost();
+const fallbackHost = Platform.select({
+  android: '10.0.2.2',
+  default: 'localhost',
+});
 
 export const API_BASE_URL =
-  configuredApiBaseUrl ||
-  Platform.select({
-    android: 'https://10.0.2.2:4001',
-    default: 'https://localhost:4001',
-  });
+  configuredApiBaseUrl?.replace(/\/$/, '') ||
+  `http://${expoDevelopmentHost ?? fallbackHost}:4000`;
 
-console.log('API_BASE_URL:', API_BASE_URL);
+function getExpoDevelopmentHost(): string | undefined {
+  const hostUri = Constants.expoConfig?.hostUri;
+
+  if (!hostUri) return undefined;
+
+  try {
+    const url = new URL(hostUri.includes('://') ? hostUri : `http://${hostUri}`);
+    return url.hostname;
+  } catch {
+    return undefined;
+  }
+}

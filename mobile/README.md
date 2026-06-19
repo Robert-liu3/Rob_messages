@@ -16,6 +16,23 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
+3. Start the backend from the repository root:
+
+   ```bash
+   docker compose up
+   ```
+
+The app automatically uses the Expo development server's LAN hostname to reach
+the backend at port `4000`. Your computer and physical phone must be connected
+to the same Wi-Fi network.
+
+To use a hosted backend or manually override the local address, create
+`mobile/.env.local`:
+
+```dotenv
+EXPO_PUBLIC_API_BASE_URL=https://api.example.com
+```
+
 In the output, you'll find options to open the app in a
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)

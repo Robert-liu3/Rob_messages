@@ -26,26 +26,15 @@ export async function apiRequest<TResponse, TBody = unknown>(
   const url = `${API_BASE_URL}${path}`;
   const method = options.method ?? 'GET';
 
-  console.log('API request:', method, url);
-
-  let response: Response;
-
-  try {
-    response = await fetch(url, {
-      method,
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
-      signal: options.signal,
-    });
-  } catch (error) {
-    console.log('API network error:', error);
-    throw error;
-  }
-
-  console.log('API response:', response.status, url);
+  const response = await fetch(url, {
+    method,
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    signal: options.signal,
+  });
 
   const payload = await parseJson(response);
 

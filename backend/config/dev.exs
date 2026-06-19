@@ -17,6 +17,10 @@ config :backend, Backend.Repo,
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
 config :backend, BackendWeb.Endpoint,
+  http: [
+    ip: {0, 0, 0, 0},
+    port: String.to_integer(System.get_env("HTTP_PORT") || "4000")
+  ],
   https: [
     ip: {0, 0, 0, 0},
     port: String.to_integer(System.get_env("HTTPS_PORT") || "4001"),
