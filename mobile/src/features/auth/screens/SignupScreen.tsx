@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 import { Button, Input, Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { ApiError } from '@/src/api/client';
@@ -60,18 +61,16 @@ export function SignupScreen() {
   return (
     <AuthScreenShell
       title="Create account"
-      subtitle="Sign up to start messaging."
+      subtitle="Set up your profile and start messaging in a few seconds."
       errorMessages={errors}>
-      <YStack gap="$3.5">
+      <YStack style={styles.form}>
         <Input
           autoCapitalize="words"
           autoComplete="username"
-          fontSize="$5"
           onChangeText={setUsername}
           placeholder="Username"
-          placeholderTextColor="$gray9"
-          size="$5"
-          style={{ borderRadius: 14, height: 54 }}
+          placeholderTextColor="#94a3b8"
+          style={styles.input}
           value={username}
         />
 
@@ -79,71 +78,107 @@ export function SignupScreen() {
           autoCapitalize="none"
           autoComplete="email"
           autoCorrect={false}
-          fontSize="$5"
           inputMode="email"
           onChangeText={setEmail}
           placeholder="Email"
-          placeholderTextColor="$gray9"
-          size="$5"
-          style={{ borderRadius: 14, height: 54 }}
+          placeholderTextColor="#94a3b8"
+          style={styles.input}
           value={email}
         />
 
         <Input
           autoCapitalize="none"
-          fontSize="$5"
           onChangeText={setPassword}
           placeholder="Password"
-          placeholderTextColor="$gray9"
+          placeholderTextColor="#94a3b8"
           secureTextEntry
-          size="$5"
-          style={{ borderRadius: 14, height: 54 }}
+          style={styles.input}
           value={password}
         />
 
         <Input
           autoCapitalize="none"
-          fontSize="$5"
           onChangeText={setConfirmPassword}
           placeholder="Confirm password"
-          placeholderTextColor="$gray9"
+          placeholderTextColor="#94a3b8"
           secureTextEntry
-          size="$5"
-          style={{ borderRadius: 14, height: 54 }}
+          style={styles.input}
           value={confirmPassword}
         />
 
         <Button
-          bg="$blue10"
-          color="white"
           disabled={isSubmitting}
-          fontSize="$5"
-          fontWeight="700"
           onPress={handleSubmit}
-          pressStyle={{ bg: '$blue9', scale: 0.99 }}
-          style={{ borderRadius: 14, height: 54, marginTop: 4 }}>
+          pressStyle={{ backgroundColor: '#1d4ed8', scale: 0.99 }}
+          style={[styles.primaryButton, isSubmitting && styles.disabledButton]}>
           {isSubmitting ? (
-            <XStack gap="$2" style={{ alignItems: 'center' }}>
+            <XStack style={styles.buttonContent}>
               <Spinner color="white" />
-              <Text color="white" fontWeight="700">
+              <Text style={styles.primaryButtonText}>
                 Creating account
               </Text>
             </XStack>
           ) : (
-            'Sign up'
+            <Text style={styles.primaryButtonText}>Sign up</Text>
           )}
         </Button>
 
         <Button
           chromeless
-          color="$blue10"
-          fontSize="$4"
-          fontWeight="700"
           onPress={() => router.push('/login')}
-          pressStyle={{ opacity: 0.65 }}>
-          Already have an account? Log in
+          pressStyle={{ opacity: 0.65 }}
+          style={styles.secondaryButton}>
+          <Text style={styles.secondaryButtonText}>Already have an account? Log in</Text>
         </Button>
       </YStack>
     </AuthScreenShell>
   );
 }
+
+const styles = StyleSheet.create({
+  buttonContent: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    justifyContent: 'center',
+  },
+  disabledButton: {
+    opacity: 0.72,
+  },
+  form: {
+    gap: 14,
+  },
+  input: {
+    backgroundColor: '#f8fafc',
+    borderColor: '#dbe3ef',
+    borderRadius: 16,
+    borderWidth: 1,
+    color: '#0f172a',
+    fontSize: 16,
+    height: 56,
+    paddingHorizontal: 16,
+  },
+  primaryButton: {
+    alignItems: 'center',
+    backgroundColor: '#2563eb',
+    borderRadius: 16,
+    height: 56,
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  primaryButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  secondaryButton: {
+    alignItems: 'center',
+    height: 44,
+    justifyContent: 'center',
+  },
+  secondaryButtonText: {
+    color: '#2563eb',
+    fontSize: 15,
+    fontWeight: '800',
+  },
+});
