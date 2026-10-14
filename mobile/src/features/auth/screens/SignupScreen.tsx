@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
 import { Button, Input, Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { ApiError } from '@/src/api/client';
 import { signupUser } from '../api/authApi';
 import { AuthScreenShell } from '../components/AuthScreenShell';
+import { styles } from './AuthForm.styles';
 
 export function SignupScreen() {
   const [username, setUsername] = useState('');
@@ -69,7 +69,7 @@ export function SignupScreen() {
           autoComplete="username"
           onChangeText={setUsername}
           placeholder="Username"
-          placeholderTextColor="#94a3b8"
+          placeholderTextColor="$color10"
           style={styles.input}
           value={username}
         />
@@ -81,7 +81,7 @@ export function SignupScreen() {
           inputMode="email"
           onChangeText={setEmail}
           placeholder="Email"
-          placeholderTextColor="#94a3b8"
+          placeholderTextColor="$color10"
           style={styles.input}
           value={email}
         />
@@ -90,7 +90,7 @@ export function SignupScreen() {
           autoCapitalize="none"
           onChangeText={setPassword}
           placeholder="Password"
-          placeholderTextColor="#94a3b8"
+          placeholderTextColor="$color10"
           secureTextEntry
           style={styles.input}
           value={password}
@@ -100,7 +100,7 @@ export function SignupScreen() {
           autoCapitalize="none"
           onChangeText={setConfirmPassword}
           placeholder="Confirm password"
-          placeholderTextColor="#94a3b8"
+          placeholderTextColor="$color10"
           secureTextEntry
           style={styles.input}
           value={confirmPassword}
@@ -109,7 +109,7 @@ export function SignupScreen() {
         <Button
           disabled={isSubmitting}
           onPress={handleSubmit}
-          pressStyle={{ backgroundColor: '#1d4ed8', scale: 0.99 }}
+          pressStyle={{ background: '#2727c7', scale: 0.99 }}
           style={[styles.primaryButton, isSubmitting && styles.disabledButton]}>
           {isSubmitting ? (
             <XStack style={styles.buttonContent}>
@@ -134,51 +134,3 @@ export function SignupScreen() {
     </AuthScreenShell>
   );
 }
-
-const styles = StyleSheet.create({
-  buttonContent: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 8,
-    justifyContent: 'center',
-  },
-  disabledButton: {
-    opacity: 0.72,
-  },
-  form: {
-    gap: 14,
-  },
-  input: {
-    backgroundColor: '#f8fafc',
-    borderColor: '#dbe3ef',
-    borderRadius: 16,
-    borderWidth: 1,
-    color: '#0f172a',
-    fontSize: 16,
-    height: 56,
-    paddingHorizontal: 16,
-  },
-  primaryButton: {
-    alignItems: 'center',
-    backgroundColor: '#2563eb',
-    borderRadius: 16,
-    height: 56,
-    justifyContent: 'center',
-    marginTop: 4,
-  },
-  primaryButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  secondaryButton: {
-    alignItems: 'center',
-    height: 44,
-    justifyContent: 'center',
-  },
-  secondaryButtonText: {
-    color: '#2563eb',
-    fontSize: 15,
-    fontWeight: '800',
-  },
-});
